@@ -178,3 +178,50 @@ document.addEventListener('DOMContentLoaded', function () {
 
   console.log('✅ 作品集初始化完成！')
 })
+// =====================================================
+// 8. 打字机效果
+// =====================================================
+document.addEventListener('DOMContentLoaded', function () {
+  const typewriterElement = document.getElementById('typewriter')
+  if (!typewriterElement) return
+
+  const words = ['Sunny', '开发者', '创造者']
+  let wordIndex = 0
+  let charIndex = 0
+  let isDeleting = false
+  let isWaiting = false
+
+  function typeEffect() {
+    const currentWord = words[wordIndex]
+
+    if (isDeleting) {
+      // 删除模式
+      typewriterElement.textContent = currentWord.substring(0, charIndex - 1)
+      charIndex--
+    } else {
+      // 打字模式
+      typewriterElement.textContent = currentWord.substring(0, charIndex + 1)
+      charIndex++
+    }
+
+    // 打字速度（毫秒）
+    let speed = isDeleting ? 50 : 100
+
+    // 判断状态切换
+    if (!isDeleting && charIndex === currentWord.length) {
+      // 打字完成，等待 2 秒后开始删除
+      speed = 2000
+      isDeleting = true
+    } else if (isDeleting && charIndex === 0) {
+      // 删除完成，切换到下一个词
+      isDeleting = false
+      wordIndex = (wordIndex + 1) % words.length
+      speed = 500
+    }
+
+    setTimeout(typeEffect, speed)
+  }
+
+  // 延迟 500ms 开始打字
+  setTimeout(typeEffect, 500)
+})

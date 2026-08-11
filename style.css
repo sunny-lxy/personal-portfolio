@@ -996,3 +996,18 @@ section {
     max-width: 180px;
   }
 }
+/* 打字机光标 */
+#typewriter::after {
+  content: '|';
+  color: var(--accent);
+  animation: blink 0.8s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.light-theme #typewriter::after {
+  color: var(--accent);
+}
