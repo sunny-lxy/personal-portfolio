@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunny · 个人作品集</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- 网站图标：使用字母 S 作为图标 -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>Li</text></svg>" />
+</head>
+<body>
+
+  <!-- ======================================================
+  🧭 顶部导航栏
+  ====================================================== -->
+  <header id="header">
+    <div class="container header-inner">
+      <a href="#hero" class="logo">Sunny</a>
+
+      <nav class="navbar">
+        <ul class="nav-list">
+          <li><a href="#about">关于</a></li>
+          <li><a href="#resume">简历</a></li>
+          <li><a href="#portfolio">作品</a></li>
+          <li><a href="#contact">联系</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-tools">
+        <a href="https://github.com/sunny-lxy" target="_blank" class="github-link" aria-label="GitHub">
+          <i class="fab fa-github"></i>
+        </a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="切换主题">
+          <i class="fas fa-moon"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================
+  🎯 Hero 区域
+  ====================================================== -->
+  <section id="hero" class="hero">
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <span class="hero-tag">👋 欢迎</span>
+        <h1 class="hero-title">你好，我是 <span class="highlight">Sunny</span></h1>
+        <p class="hero-subtitle">前端开发者，帮你把想法变成优雅的网页</p>
+        <p class="hero-description">
+          专注 Vue 生态 · 响应式设计 · 从 0 到 1 构建你的数字产品
+        </p>
+        <a href="#portfolio" class="btn btn-outline">查看作品</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================
+  👤 关于我 (About)
+  ====================================================== -->
+  <section id="about" class="about">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">关于我</h2>
+        <p class="section-subtitle">了解我的故事和能力</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-avatar">
+          <img src="images/avatar.jpg"
+            alt="Sunny"
+            class="avatar-img"
+          />
+        </div>
+
+        <div class="about-content">
+          <p>
+            你好！我是 Sunny，一名热爱前端开发的计算机专业大三学生。
+            我喜欢把复杂的问题拆解成简洁、优雅的代码，让用户获得流畅的体验。
+          </p>
+          <p>
+            从大二开始接触 Web 开发，我先后完成了多个真实项目，
+            包括企业名片模板、待办应用、个人作品集等。
+            我相信好的产品源于对细节的执着和对用户需求的深刻理解。
+          </p>
+          <p>
+            目前我正在深化 Vue 生态的学习，同时探索全栈开发的可能性。
+          </p>
+
+          <div class="services-grid">
+            <div class="service-card">
+              <span class="service-icon">🌐</span>
+              <h4 class="service-title">网页开发</h4>
+              <p class="service-desc">响应式网站，多端适配</p>
+            </div>
+            <div class="service-card">
+              <span class="service-icon">📱</span>
+              <h4 class="service-title">微信小程序</h4>
+              <p class="service-desc">从设计到上线</p>
+            </div>
+            <div class="service-card">
+              <span class="service-icon">🎨</span>
+              <h4 class="service-title">页面定制</h4>
+              <p class="service-desc">按设计稿精准还原</p>
+            </div>
+            <div class="service-card">
+              <span class="service-icon">⚡</span>
+              <h4 class="service-title">性能优化</h4>
+              <p class="service-desc">提升加载速度与体验</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================
+  📄 简历 (Resume)
+  ====================================================== -->
+    <section id="resume" class="resume">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">简历</h2>
+          <p class="section-subtitle">我的学习与成长路径</p>
+        </div>
+
+        <!-- 第一行：教育 + 经历 -->
+<div class="resume-grid">
+  <!-- 左栏：教育经历 -->
+  <div class="resume-column">
+    <h3 class="resume-column-title">🎓 教育</h3>
+    <div class="timeline">
+      <div class="timeline-item">
+        <span class="timeline-year">2024 – 2028</span>
+        <div class="timeline-card">
+          <h4 class="timeline-title">数据科学与大数据技术</h4>
+          <p class="timeline-org">桂林旅游学院 · 本科</p>
+          <p class="timeline-desc">主修 Web 开发、数据结构、操作系统，GPA 3.4</p>
+          
+          <div class="timeline-detail">
+            <h5>📚 相关课程</h5>
+            <div class="tag-list">
+              <span class="tag">Web前端开发</span>
+              <span class="tag">数据结构与算法</span>
+              <span class="tag">操作系统</span>
+              <span class="tag">数据库原理</span>
+              <span class="tag">计算机网络</span>
+              <span class="tag">Python程序设计</span>
+            </div>
+          </div>
+          
+          <div class="timeline-detail">
+            <h5>🏆 在校荣誉</h5>
+            <ul class="detail-list">
+              <li>2024-2025学年 优秀学生奖学金三等奖</li>
+              <li>大学英语四级（CET-4）通过</li>
+            </ul>
+          </div>
+          
+          <div class="timeline-detail">
+            <h5>🎯 社团与活动</h5>
+            <ul class="detail-list">
+              <li>大学生青年志愿者协会</li>
+              <li>参与策划和执行 5+ 场校内公益活动</li>
+              <li>协调 10+ 人志愿者团队完成活动落地，锻炼了团队协作与执行力</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div> 
+  </div>  
+  <!-- 右栏：经历 -->
+  <div class="resume-column">
+    <h3 class="resume-column-title">💼 经历</h3>
+    <div class="timeline">
+      <div class="timeline-item">
+        <span class="timeline-year">2025 – 至今</span>
+        <div class="timeline-card">
+          <h4 class="timeline-title">前端开发实践</h4>
+          <p class="timeline-org">个人项目</p>
+          <ul class="timeline-projects">
+            <li>完成6个练手项目，涵盖Vue、小程序、响应式布局</li>
+            <li>在GitHub持续维护代码，学习组件化开发思维</li>
+            <li>个人技术博客，累计发布15篇前端学习笔记</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>  
+
+
+    <!-- 第二行：技能卡片（单独一行，撑满宽度） -->
+    <div class="skills-section">
+      <h3 class="skills-title">技术能力</h3>
+      <div class="skills-grid">
+        <div class="skill-item">
+          <div class="skill-info">
+            <span class="skill-name">HTML / CSS</span>
+            <span class="skill-percent">85%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-progress" data-width="85" style="width: 0%;"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info">
+            <span class="skill-name">JavaScript</span>
+            <span class="skill-percent">75%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-progress" data-width="75" style="width: 0%;"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info">
+            <span class="skill-name">Vue</span>
+            <span class="skill-percent">70%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-progress" data-width="70" style="width: 0%;"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info">
+            <span class="skill-name">微信小程序</span>
+            <span class="skill-percent">65%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-progress" data-width="65" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="learning-section">
+        <h4 class="learning-title">📚 正在学习</h4>
+        <div class="learning-tags">
+          <span class="learning-tag">TypeScript</span>
+          <span class="learning-tag">Node.js</span>
+          <span class="learning-tag">UI 设计</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- ======================================================
+  🖼️ 作品 (Portfolio)
+  ====================================================== -->
+  <section id="portfolio" class="portfolio">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">作品</h2>
+        <p class="section-subtitle">我做过的一些项目</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">全部</button>
+        <button class="filter-btn" data-filter="web">网页</button>
+        <button class="filter-btn" data-filter="app">小程序</button>
+        <button class="filter-btn" data-filter="tool">工具</button>
+      </div>
+
+      <div class="portfolio-grid">
+        <!-- 项目 1：企业名片模板 -->
+        <div class="project-card" data-category="web">
+          <a href="https://sunny-lxy.github.io/business-card-template/" target="_blank" class="project-link">
+            <div class="project-image">
+              <img src="images/project-card.jpg" alt="企业名片模板" />
+              <div class="project-overlay">
+                <span class="project-overlay-text">查看详情 →</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <h4 class="project-title">企业名片模板</h4>
+              <span class="project-category">网页</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- 项目 2：圣诞灯串 -->
+        <div class="project-card" data-category="web">
+          <a href="https://sunny-lxy.github.io/Christmas-Lights/" target="_blank" class="project-link">
+            <div class="project-image">
+              <img src="images/project-lights.jpg" alt="圣诞灯串" />
+              <div class="project-overlay">
+                <span class="project-overlay-text">查看详情 →</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <h4 class="project-title">圣诞灯串</h4>
+              <span class="project-category">网页</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- 项目 3：Bin2Dec 转换器 -->
+        <div class="project-card" data-category="tool">
+          <a href="https://sunny-lxy.github.io/Bin2Dec-Converter/" target="_blank" class="project-link">
+            <div class="project-image">
+              <img src="images/project-Converter.jpg" alt="Bin2Dec 转换器" />
+              <div class="project-overlay">
+                <span class="project-overlay-text">查看详情 →</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <h4 class="project-title">Bin2Dec 转换器</h4>
+              <span class="project-category">工具</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- 项目 4：To-Do List -->
+        <div class="project-card" data-category="tool">
+          <a href="https://sunny-lxy.github.io/todo-list/" target="_blank" class="project-link">
+            <div class="project-image">
+              <img src="images/project-todo.jpg" alt="To-Do List" />
+              <div class="project-overlay">
+                <span class="project-overlay-text">查看详情 →</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <h4 class="project-title">To-Do List</h4>
+              <span class="project-category">工具</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- 项目 5：个人作品集 -->
+        <div class="project-card" data-category="web">
+          <a href="https://sunny-lxy.github.io/my-portfolio/" target="_blank" class="project-link">
+            <div class="project-image">
+              <img src="images/project-portfolio.jpg" alt="个人作品集" />
+              <div class="project-overlay">
+                <span class="project-overlay-text">查看详情 →</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <h4 class="project-title">个人作品集</h4>
+              <span class="project-category">网页</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- 项目 6：个人工作台 -->
+        <div class="project-card" data-category="app">
+          <a href="https://sunny-lxy.github.io/my-workbench/" target="_blank" class="project-link">
+            <div class="project-image">
+              <img src="images/project-workbench.jpg" alt="个人工作台" />
+              <div class="project-overlay">
+                <span class="project-overlay-text">查看详情 →</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <h4 class="project-title">个人工作台</h4>
+              <span class="project-category">小程序</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="contact" class="contact">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">联系</h2>
+        <p class="section-subtitle">扫码加微信 · 随时聊</p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- 左栏：微信二维码 -->
+        <div class="contact-wechat">
+          <div class="wechat-card">
+            <img 
+              src="images/wechat-qr.jpg" 
+              alt="微信二维码" 
+              class="wechat-qr"
+            />
+            <p class="wechat-hint">👆 扫一扫加微信</p>
+            <p class="wechat-id">微信号：<strong>SunriseYi001</strong></p>
+          </div>
+        </div>
+
+        <!-- 右栏：联系信息 -->
+        <div class="contact-info">
+          <div class="contact-item">
+            <span class="contact-icon"><i class="fas fa-envelope"></i></span>
+            <div>
+              <h4>邮箱</h4>
+              <p>3426017726@qq.com</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon"><i class="fab fa-weixin"></i></span>
+            <div>
+              <h4>微信</h4>
+              <p>SunriseYi001</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon"><i class="fab fa-github"></i></span>
+            <div>
+              <h4>GitHub</h4>
+              <p><a href="https://github.com/sunny-lxy" target="_blank">github.com/sunny-lxy</a></p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon"><i class="fas fa-map-marker-alt"></i></span>
+            <div>
+              <h4>所在地</h4>
+              <p>中国 · 广西</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================
+  📌 底部 Footer（年份由 JS 动态生成）
+  ====================================================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-text">&copy; <span id="current-year">2026</span> Sunny. 用 ❤️ 和 Vue 制作</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
