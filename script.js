@@ -178,6 +178,187 @@ document.addEventListener('DOMContentLoaded', function () {
 
   console.log('✅ 作品集初始化完成！')
 })
+
+// =====================================================
+// 9. 作品详情 Modal
+//    点击作品卡片 → 填充并弹出详情（技术栈 / 功能 / 收获）
+//    数据集中维护，方便后续修改
+// =====================================================
+
+// —— 作品数据（文案为建议草稿，请按真实经历核对修改）——
+const PROJECTS = {
+  bizcard: {
+    title: '企业名片模板',
+    category: '网页',
+    image: 'images/project-card.jpg',
+    link: 'https://sunny-lxy.github.io/business-card-template/',
+    tech: ['HTML5', 'CSS3', 'Flexbox / Grid', '响应式设计', 'CSS 变量'],
+    features: [
+      '可定制的电子名片，支持一键切换深浅色主题',
+      '完全响应式布局，手机 / 平板 / 桌面自适应',
+      '一键复制联系方式，并提供打印优化样式',
+      '结构清晰的组件化代码，方便二次替换内容'
+    ],
+    gains: [
+      '掌握了「设计稿 → 代码」的精确还原流程',
+      '熟练运用 Flexbox / Grid 等现代 CSS 布局',
+      '建立起组件化、可复用代码的开发思维'
+    ]
+  },
+  lights: {
+    title: '圣诞灯串',
+    category: '网页',
+    image: 'images/project-lights.jpg',
+    link: 'https://sunny-lxy.github.io/Christmas-Lights/',
+    tech: ['HTML5', 'CSS3', 'CSS 动画', 'JavaScript', 'Canvas'],
+    features: [
+      '节日氛围的霓虹灯串动画，支持交互点亮',
+      '纯 CSS 动画实现流畅的灯光闪烁与色彩渐变',
+      '可调节灯串数量与配色，营造不同节日气氛',
+      '轻量无依赖，直接打开即可运行'
+    ],
+    gains: [
+      '深入理解 CSS 动画与过渡的性能要点',
+      '学会用 JavaScript 控制动画状态与用户交互',
+      '提升了「用代码还原视觉氛围」的审美能力'
+    ]
+  },
+  bin2dec: {
+    title: 'Bin2Dec 转换器',
+    category: '工具',
+    image: 'images/project-Converter.jpg',
+    link: 'https://sunny-lxy.github.io/Bin2Dec-Converter/',
+    tech: ['HTML5', 'CSS3', 'JavaScript (原生)', '正则校验'],
+    features: [
+      '二进制与十进制实时互转，输入即出结果',
+      '输入合法性校验，自动拦截非法字符',
+      '清晰的步骤展示，帮助理解转换原理',
+      '无需后端，纯前端实现，即开即用'
+    ],
+    gains: [
+      '巩固了 DOM 事件处理与表单交互逻辑',
+      '实践了输入校验与边界情况处理',
+      '体会到「把小工具做扎实」的工程严谨性'
+    ]
+  },
+  todo: {
+    title: 'To-Do List',
+    category: '工具',
+    image: 'images/project-todo.jpg',
+    link: 'https://sunny-lxy.github.io/todo-list/',
+    tech: ['HTML5', 'CSS3', 'JavaScript', 'localStorage'],
+    features: [
+      '任务的增删改查与完成状态切换',
+      '本地持久化存储，刷新不丢失数据',
+      '按「全部 / 进行中 / 已完成」筛选',
+      '简洁的交互反馈，支持键盘快捷操作'
+    ],
+    gains: [
+      '掌握了浏览器本地存储 localStorage 的使用',
+      '理解了前端状态管理与 UI 同步的关系',
+      '锻炼了从需求到完整功能闭环的实现能力'
+    ]
+  },
+  mood: {
+    title: '情绪花园',
+    category: '小程序',
+    image: 'images/project-portfolio.jpg',
+    link: 'https://github.com/sunny-lxy/mood-garden',
+    tech: ['微信小程序', 'WXML', 'WXSS', 'JavaScript', '小程序 API'],
+    features: [
+      '记录每日情绪，以「花园」可视化成长轨迹',
+      '情绪打卡与温馨提醒，培养自我觉察习惯',
+      '轻量社交分享，把情绪变成可种植的「花」',
+      '完整的微信小程序开发、调试与上线流程'
+    ],
+    gains: [
+      '走通了微信小程序从设计到上线的全流程',
+      '学会了小程序组件通信与数据绑定',
+      '提升了面向真实用户场景的产品思维'
+    ]
+  },
+  workbench: {
+    title: '个人工作台',
+    category: '网页',
+    image: 'images/project-workbench.jpg',
+    link: 'https://sunny-lxy.github.io/my-workbench/',
+    tech: ['HTML5', 'CSS3', 'JavaScript', 'Vue 3', '组件化'],
+    features: [
+      '聚合便签、时钟、快捷链接等个人效率工具',
+      '模块化卡片布局，各功能独立又可组合',
+      '本地存储记住用户偏好与内容',
+      '响应式设计，桌面端体验最佳'
+    ],
+    gains: [
+      '实践了 Vue 3 组件化开发与状态管理',
+      '学会把多个小工具组织成统一的工作台',
+      '加深了对「以用户效率为中心」的设计理解'
+    ]
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  const modal = document.getElementById('project-modal')
+  if (!modal) return
+
+  const modalClose = document.getElementById('modal-close')
+  const modalTitle = document.getElementById('modal-title')
+  const modalCategory = document.getElementById('modal-category')
+  const modalImage = document.getElementById('modal-image')
+  const modalTech = document.getElementById('modal-tech')
+  const modalFeatures = document.getElementById('modal-features')
+  const modalGains = document.getElementById('modal-gains')
+  const modalLink = document.getElementById('modal-link')
+
+  function openModal(key) {
+    const p = PROJECTS[key]
+    if (!p) return
+    modalTitle.textContent = p.title
+    modalCategory.textContent = p.category
+    modalImage.src = p.image
+    modalImage.alt = p.title
+    modalTech.innerHTML = p.tech.map(function (t) {
+      return '<span class="tag">' + t + '</span>'
+    }).join('')
+    modalFeatures.innerHTML = p.features.map(function (f) {
+      return '<li>' + f + '</li>'
+    }).join('')
+    modalGains.innerHTML = p.gains.map(function (g) {
+      return '<li>' + g + '</li>'
+    }).join('')
+    modalLink.href = p.link
+    modal.classList.add('active')
+    modal.setAttribute('aria-hidden', 'false')
+    document.body.style.overflow = 'hidden'
+  }
+
+  function closeModal() {
+    modal.classList.remove('active')
+    modal.setAttribute('aria-hidden', 'true')
+    document.body.style.overflow = ''
+  }
+
+  // 卡片点击 / 键盘打开
+  document.querySelectorAll('.project-card').forEach(function (card) {
+    const key = card.getAttribute('data-project')
+    card.addEventListener('click', function () { openModal(key) })
+    card.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault()
+        openModal(key)
+      }
+    })
+  })
+
+  // 关闭：按钮 / 遮罩 / Esc
+  modalClose.addEventListener('click', closeModal)
+  modal.addEventListener('click', function (e) {
+    if (e.target === modal) closeModal()
+  })
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modal.classList.contains('active')) closeModal()
+  })
+})
 // =====================================================
 // 8. 打字机效果（完整句子）
 // =====================================================
