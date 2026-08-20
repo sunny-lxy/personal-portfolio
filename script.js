@@ -101,6 +101,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const filterButtons = document.querySelectorAll('.filter-btn')
   const projectCards = document.querySelectorAll('.project-card')
+  let currentSlide = 0
 
   filterButtons.forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -125,8 +126,94 @@ document.addEventListener('DOMContentLoaded', function () {
             card.classList.remove('fade-in')
         }
         })
+
+      // 筛选后重置轮播到第一页
+      currentSlide = 0
+      updateCarousel()
     })
   })
+
+  // =====================================================
+  // 4.5 作品轮播
+  //    作品多时横向滑动，节省纵向空间
+  // =====================================================
+
+  const carouselViewport = document.querySelector('.carousel-viewport')
+  const carouselPrev = document.querySelector('.carousel-prev')
+  const carouselNext = document.querySelector('.carousel-next')
+  const carouselDots = document.querySelector('.carousel-dots')
+
+  function getItemsPerView() {
+    const w = window.innerWidth
+    if (w <= 768) return 1
+    if (w <= 1024) return 2
+    return 3
+  }
+
+  function getVisibleCards() {
+    return Array.from(projectCards).filter(function (card) {
+      return card.style.display !== 'none'
+    })
+  }
+
+  function updateCarousel() {
+    if (!carouselViewport) return
+    const visible = getVisibleCards()
+    const itemsPerView = getItemsPerView()
+    const totalSlides = Math.ceil(visible.length / itemsPerView)
+    currentSlide = Math.min(currentSlide, Math.max(0, totalSlides - 1))
+
+    if (visible.length > 0) {
+      carouselViewport.scrollTo({
+        left: currentSlide * carouselViewport.clientWidth,
+        behavior: 'instant'
+      })
+    }
+
+    if (carouselDots) {
+      carouselDots.innerHTML = ''
+      for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement('button')
+        dot.className = 'carousel-dot' + (i === currentSlide ? ' active' : '')
+        dot.setAttribute('aria-label', '第' + (i + 1) + '页')
+        dot.addEventListener('click', function () {
+          currentSlide = i
+          updateCarousel()
+        })
+        carouselDots.appendChild(dot)
+      }
+    }
+
+    if (carouselPrev) carouselPrev.disabled = currentSlide === 0
+    if (carouselNext) carouselNext.disabled = currentSlide >= totalSlides - 1
+  }
+
+  function nextSlide() {
+    const visible = getVisibleCards()
+    const total = Math.ceil(visible.length / getItemsPerView())
+    if (currentSlide < total - 1) {
+      currentSlide++
+      updateCarousel()
+    }
+  }
+
+  function prevSlide() {
+    if (currentSlide > 0) {
+      currentSlide--
+      updateCarousel()
+    }
+  }
+
+  if (carouselPrev) carouselPrev.addEventListener('click', prevSlide)
+  if (carouselNext) carouselNext.addEventListener('click', nextSlide)
+
+  window.addEventListener('resize', function () {
+    clearTimeout(window.carouselResizeTimer)
+    window.carouselResizeTimer = setTimeout(updateCarousel, 150)
+  })
+
+  // 初始化轮播
+  updateCarousel()
 
   // =====================================================
   // 5. 底部年份动态更新
@@ -293,6 +380,24 @@ const PROJECTS = {
       '实践了 Vue 3 组件化开发与状态管理',
       '学会把多个小工具组织成统一的工作台',
       '加深了对「以用户效率为中心」的设计理解'
+    ]
+  },
+  color: {
+    title: '色彩工具',
+    category: '工具',
+    image: 'images/project-color.jpg',
+    link: 'https://sunny-lxy.github.io/color-tools/',
+    tech: ['HTML5', 'CSS3', 'JavaScript', 'HSL 色彩模型', '原生交互'],
+    features: [
+      '色相环模式：颜色沿色相环平滑旋转，可调速度、步长与配色',
+      '莫兰迪模式：一键生成低饱和度柔和配色，点击复制色值',
+      '渐变工具：生成莫兰迪色系线性渐变，并导出 CSS 代码',
+      '纯前端实现，三套模式共享统一的交互与视觉语言'
+    ],
+    gains: [
+      '深入理解了 HSL 色彩模型与色相环背后的数学关系',
+      '锻炼了「多模式 + 一致体验」的小型产品设计能力',
+      '巩固了原生 JS 控制动画与复制交互的工程实践'
     ]
   }
 }

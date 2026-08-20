@@ -645,13 +645,76 @@ section {
 
 /* 项目网格 */
 .portfolio-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  flex-wrap: nowrap;
   gap: 24px;
+}
+
+/* 轮播外层 */
+.portfolio-carousel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.carousel-viewport {
+  flex: 1;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.carousel-viewport::-webkit-scrollbar {
+  display: none;
+}
+.carousel-btn {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+.carousel-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.carousel-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background: var(--border-color);
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.carousel-dot.active {
+  background: var(--accent);
 }
 
 /* 项目卡片 */
 .project-card {
+  flex: 0 0 calc((100% - 48px) / 3);
+  scroll-snap-align: start;
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: 14px;
@@ -811,8 +874,8 @@ section {
 
 /* 平板（1024px 以下） */
 @media (max-width: 1024px) {
-  .portfolio-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .project-card {
+    flex: 0 0 calc((100% - 24px) / 2);
   }
 }
 
@@ -861,8 +924,8 @@ section {
     margin: 0;
   }
  
-  .portfolio-grid {
-    grid-template-columns: 1fr;
+  .project-card {
+    flex: 0 0 100%;
   }
 
   .contact-grid {

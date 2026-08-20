@@ -277,8 +277,11 @@
         <button class="filter-btn" data-filter="tool">工具</button>
       </div>
 
-      <div class="portfolio-grid">
-        <!-- 项目 1：企业名片模板 -->
+      <div class="portfolio-carousel">
+        <button class="carousel-btn carousel-prev" aria-label="上一页">‹</button>
+        <div class="carousel-viewport">
+          <div class="portfolio-grid carousel-track">
+            <!-- 项目 1：企业名片模板 -->
         <div class="project-card" data-category="web" data-project="bizcard" tabindex="0" role="button" aria-label="查看企业名片模板详情">
           <div class="project-link">
             <div class="project-image">
@@ -373,7 +376,27 @@
             </div>
           </div>
         </div>
+
+        <!-- 项目 7：色彩工具 -->
+        <div class="project-card" data-category="tool" data-project="color" tabindex="0" role="button" aria-label="查看色彩工具详情">
+          <div class="project-link">
+            <div class="project-image">
+              <img src="images/project-color.jpg" alt="色彩工具" />
+              <div class="project-overlay">
+                <span class="project-overlay-text">项目介绍 →</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <h4 class="project-title">色彩工具</h4>
+              <span class="project-category">工具</span>
+            </div>
+          </div>
+        </div>
+          </div>
+        </div>
+        <button class="carousel-btn carousel-next" aria-label="下一页">›</button>
       </div>
+      <div class="carousel-dots" aria-label="轮播分页"></div>
     </div>
   </section>
   <section id="contact" class="contact">
